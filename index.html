@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>TAB譜プレーヤー</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TAB譜">
+<meta name="theme-color" content="#10b981">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css"></head><body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/></symbol><symbol id="i-find" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16.2 16.2 21 21"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol><symbol id="i-bass" viewBox="0 0 24 24"><path d="M9.5 9.5 18 1.8 21 4.6 13.8 12.8M19 3.5M10 9.6C7.6 8.4 6.8 11 5 12s-2.8 3.3-1.4 6c1.2 2.3 3.6 3.7 6 3 2.2-.6 2.2-2.8 4-3.6 2.2-1 2.6-2.6.8-4.8M7.2 16.8l3.6-3.6"/></symbol><symbol id="i-gar" viewBox="0 0 24 24"><path d="M12 21v-9M12 15c-4 0-6-2-6-5 4 0 6 2 6 5M12 13c0-3 2-5 6-5 0 3-2 5-6 5M12 8V3M9 5l3 3 3-3M7 21h10"/></symbol><symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3"/></symbol><symbol id="i-click" viewBox="0 0 24 24"><path d="M8.5 4h7L19 20H5zM7 14h10M12 14l6-9"/></symbol><symbol id="i-voice" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol><symbol id="i-neck" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 4v16M15 4v16"/></symbol><symbol id="i-mix" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19zM14 6.5 17.5 10"/></symbol></svg>
+<div id="upd" role="status" hidden><span>新しい版があります</span><button id="updGo">更新する</button></div>
+<div id="home" class="view">
+  <div id="pages">
+    <section id="tHome" class="tab">
+      <h1>ホーム</h1>
+      <button id="qGo" class="qbtn"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg>曲名や歌手名で探す</button>
+      <div id="addApp" class="card" hidden>
+        <h2>iPad・iPhoneにアプリとして入れる</h2>
+        <ol><li>このページをSafariで開く（LINEなどの中で開いたときは、メニューから「Safariで開く」を選ぶ）</li><li>共有ボタン（四角から上に矢印が出た印）を押す</li><li>「ホーム画面に追加」を選び、「追加」を押す</li></ol>
+        <p class="note">曲を入れる前に追加してください。Safariとホーム画面のアプリは、データが別々に保存されます。</p>
+        <button id="addX">閉じる</button>
+      </div>
+      <div id="hero"></div>
+      <button id="gCard"></button>
+      <div class="hd"><h2>曲</h2><button id="bAdd"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>曲を追加</button></div>
+      <div id="cats" class="chips" role="group" aria-label="カテゴリ"></div>
+      <ul id="songs" class="list"></ul>
+    </section>
+    <section id="tFind" class="tab" hidden>
+      <h1>探す</h1>
+      <form id="qForm" role="search" class="qbox"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="曲名や歌手名" aria-label="曲を探す"></form>
+      <div id="qIn" class="seg" role="group" aria-label="探す場所"><button data-v="all">すべて</button><button data-v="title">曲名</button><button data-v="ar">歌手名</button></div>
+      <div id="qCats" class="chips" role="group" aria-label="カテゴリ"></div>
+      <div id="qHist"></div>
+      <p id="qN" role="status"></p>
+      <ul id="qRes" class="list"></ul>
+    </section>
+    <section id="tGar" class="tab" hidden>
+      <h1>庭</h1>
+      <div id="tryBox" class="card" hidden>
+        <div class="hd"><h2>お試し中</h2><button id="tyEnd" class="pri">お試しを終える</button></div>
+        <p class="note">ここでの水・星・日数は、終えると消えます。お試し中に弾いた分も、本物の記録には入りません。</p>
+        <div id="tyV"></div>
+        <h3>見た目を確かめる</h3>
+        <div class="r"><label for="tyK">花</label><select id="tyK"></select></div>
+        <div class="r"><label for="tyS">星</label><select id="tyS"><option value="1">星1つ</option><option value="2">星2つ</option><option value="3">星3つ</option></select></div>
+        <div class="r"><label for="tyX">育ちぐあい <output id="tyXV">100%</output></label><input id="tyX" type="range" min="0" max="100" value="100"></div>
+        <div class="acts"><button id="tyGrow">種から咲くまで早送り</button><button id="tyBloom">咲く演出を見る</button></div>
+        <h3>種の袋を開ける</h3>
+        <div class="acts"><button data-ty="bag:0">ふつうが出る袋</button><button data-ty="bag:1">めずらしいが出る袋</button><button data-ty="bag:2">とてもめずらしいが出る袋</button></div>
+        <h3>毎日15分弾いたことにして進める</h3>
+        <div class="acts"><button data-ty="day:1">1日進める</button><button data-ty="day:7">7日進める</button><button data-ty="day:30">30日進める</button></div>
+        <h3>水・連続日数・図鑑</h3>
+        <div class="acts"><button data-ty="ml:1000">水を1000ml足す</button><button data-ty="sec:1">水やりを1回増やす</button><button id="tyGo" class="pri">水をあげる</button></div>
+        <div class="r"><label for="tyD">連続日数</label><input id="tyD" type="number" min="0" max="400" value="7" inputmode="numeric"><button data-ty="streak:0">この日数にする</button></div>
+        <div class="acts"><button data-ty="stars:30">星を30個にする</button><button data-ty="stars:89">あと1つで全部そろう状態</button><button data-ty="reset:0">最初に戻す</button></div>
+        <p id="tyMsg" role="status"></p>
+      </div>
+      <div class="gtop">
+        <div id="gScene"><p id="gSay" aria-live="polite"></p><button id="gPlant" aria-label="植物にさわる"></button><svg class="can" viewBox="0 0 90 70" aria-hidden="true"><path d="M30 26H70V62Q70 66 66 66H34Q30 66 30 62ZM30 44 10 24M4 28 14 18M70 32C92 30 92 58 70 56M36 26C38 10 62 10 64 26"/></svg><div class="drops" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="card">
+          <h2 id="gName"></h2>
+          <div id="gGrow"><div class="bar"><i id="gBar"></i></div><p id="gNum"></p></div>
+          <dl><div><dt>たまった水</dt><dd id="gTank"></dd></div><div><dt>水やり</dt><dd id="gRight"></dd></div><div><dt>1小節で</dt><dd id="gStr"></dd></div></dl>
+          <button id="gGo" class="pri"></button><p id="gMsg" role="status"></p>
+          <div class="bar thin"><i id="gSec"></i></div><p id="gLeft" class="note"></p>
+          <div id="gWeek"></div><p id="gCombo"></p>
+          <p class="note">弾いた小節の数だけ水がたまり、合計15分弾くごとに1回あげられます。1日も休まずに7日続けるごとに0.1倍ずつ増え、70日で2倍になります。休むと1倍に戻りますが、花は枯れません。</p>
+        </div>
+      </div>
+      <div class="hd"><h2>花の図鑑　<span id="gDexN"></span></h2><button id="gDone" hidden>お祝いを見る</button></div>
+      <div class="bar"><i id="gDexB"></i></div><p id="gKinds" class="note"></p>
+      <div id="gDex"></div>
+    </section>
+    <section id="tSet" class="tab" hidden>
+      <h1>設定</h1>
+      <div class="card"><h2>色</h2>
+        <div id="mode" class="seg" role="group" aria-label="明るさ"><button data-v="light">ライト</button><button data-v="dark">ナイト</button><button data-v="auto">自動</button></div>
+        <p class="note">「自動」は、本体のライト・ダークの設定に合わせます。</p>
+        <h3>色の組み合わせ</h3><div id="sets"></div>
+        <h3>自分で決める</h3><div id="cols"></div>
+        <button id="bCol">最初の色に戻す</button>
+      </div>
+      <div class="card"><h2>練習</h2>
+        <label class="ck"><span>始める前に4拍数える</span><input type="checkbox" id="oCount"></label><label class="ck"><span>くり返すたびに0.05倍ずつ速くする（1倍まで）</span><input type="checkbox" id="oUp"></label><label class="ck"><span>再生中は譜面を自動で送る</span><input type="checkbox" id="oFollow"></label><label class="ck"><span>再生中は画面が消えないようにする</span><input type="checkbox" id="oAwake"></label>
+        <p class="note">それでも消えるときや、曲の音源を付けているときは、本体の「設定」→「画面表示と明るさ」→「自動ロック」を長くしてください。</p>
+      </div>
+      <div class="card"><h2>音</h2>
+        <div class="r"><label for="oLag">線の動きを遅らせる <output id="oLagV"></output></label><input id="oLag" type="range" min="0" max="0.4" step="0.01"></div>
+        <p class="note">Bluetoothのイヤホンなどで、音が線より遅れて聞こえるときに使います。</p>
+        <button id="bTest">音が出るか試す</button><p id="helpMsg" role="status"></p>
+      </div>
+      <div class="card" id="tryCard" hidden><h2>庭のお試し（確認用）</h2><p class="note">花の育ち方や咲く演出を、すぐに確かめられます。本物の水と図鑑の記録は変わりません。</p><button id="bTry">お試しを始める</button></div>
+      <div class="card"><h2>アプリの更新</h2><p>今の版：2026.12.28-1123</p><button id="updCk">新しい版があるか確かめる</button><p id="updMsg" role="status"></p><p class="note">更新しても、曲と花の記録は消えません。</p></div>
+      <div class="card"><h2>控えと記録</h2>
+        <p class="note">データはこの端末の中だけにあります。控えのファイルを保存しておくと、消えたときに戻せて、別の端末にも移せます（譜面と花の記録。付けた音源は入りません）。</p>
+        <div class="acts"><button id="bBack">全部の譜面をファイルに保存</button><label class="btn">保存したファイルを読み込む<input id="fBack" type="file" accept="application/json,.json"></label><button id="bLogF">動作の記録をファイルに保存</button><button id="bLog">動作の記録をコピー</button></div>
+        <p id="bkMsg" role="status"></p><pre id="log"></pre>
+      </div>
+    </section>
+  </div>
+  <div id="mini"><button id="mOpen"><b id="mT"></b><small id="mP"></small></button><button id="mPlay" aria-label="再生"><svg viewBox="0 0 24 24"><path id="mico" d="M7 4v16l13-8z"/></svg></button></div>
+  <nav id="tabs" aria-label="画面の切り替え"><button data-t="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg>ホーム</button><button data-t="find"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg>探す</button><button data-t="gar"><svg class="i" aria-hidden="true"><use href="#i-gar"/></svg>庭</button><button id="bAdd2"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>曲を追加</button><button data-t="set"><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg>設定</button></nav>
+</div>
+
+<div id="player" class="view">
+  <header>
+    <button id="bMenu" aria-label="ホームに戻る"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button>
+    <button id="bSong" class="song"><b id="title">読み込み中</b><small id="sub"></small></button>
+    <button id="bHide" aria-label="譜面だけにする"><svg class="i" aria-hidden="true"><use href="#i-full"/></svg></button>
+    <button id="bView" aria-label="表示するものを選ぶ"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button>
+    <button id="bMore" aria-label="この曲の設定"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></button>
+  </header>
+  <div id="mid">
+    <div id="parts" role="group" aria-label="パート" hidden></div>
+    <nav id="secs" aria-label="曲の場面"></nav>
+    <div id="vbox" hidden><div id="vhold"></div><button id="vsize">動画を大きく</button></div>
+    <main id="score" tabindex="-1"><div id="sheet"></div><div id="cur" hidden></div></main>
+    <div id="hint" role="status" hidden></div>
+    <div class="r" id="loopRow" hidden>
+      <span>始め</span><button data-l="0,-1" aria-label="始めを前へ">−</button><b id="lA">1</b><button data-l="0,1" aria-label="始めを後ろへ">＋</button>
+      <span>終わり</span><button data-l="1,-1" aria-label="終わりを前へ">−</button><b id="lB">1</b><button data-l="1,1" aria-label="終わりを後ろへ">＋</button>
+      <button id="lPick">選び直す</button>
+    </div>
+    <div id="nbox" hidden><div id="neck"></div><button id="nX" aria-label="指板を隠す">×</button></div>
+    <section id="syncbar" aria-label="曲と譜面を合わせる" hidden>
+  <div class="r"><b>曲と譜面を合わせる</b><button id="syX">閉じる</button></div>
+  <div class="r"><button id="syPlay" class="pri">曲を聴く</button><button id="syB">5秒戻る</button><button id="syF">5秒進む</button><output id="syT">0:00.00</output></div>
+  <div class="r"><label for="syN">合わせる小節</label><button id="syM" aria-label="前の小節">−</button><input id="syN" type="number" min="1" inputmode="numeric" value="1"><button id="syP" aria-label="次の小節">＋</button><button id="syHit" class="hit">この小節の頭はここ</button></div>
+  <div class="r"><span>譜面の動きを</span><button data-nudge="-.05">早める</button><button data-nudge="-.01">少し早める</button><button data-nudge=".01">少し遅らせる</button><button data-nudge=".05">遅らせる</button></div>
+  <p id="syMsg" role="status"></p>
+  <div id="syL"></div>
+</section>
+  </div>
+  <footer>
+    <div id="tools">
+      <button id="bPart" class="tog" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-bass"/></svg><span id="paT">ベース</span></button>
+      <button id="bLoop" class="tog" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-loop"/></svg><span>くり返し</span></button>
+      <button id="bClick" class="tog" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-click"/></svg><span>メトロノーム</span></button>
+      <button id="bNeck" class="tog" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-neck"/></svg><span>指板</span></button>
+      <button id="bVoice" class="tog"><svg class="i" aria-hidden="true"><use href="#i-voice"/></svg><span id="vT">声</span></button>
+      <button id="bMix"><svg class="i" aria-hidden="true"><use href="#i-mix"/></svg><span>音量</span></button>
+      <button id="bEdit"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span>直す</span></button>
+    </div>
+    <div id="trans">
+      <div class="pbox"><output id="pos">1 / 1</output><small id="dw"></small></div>
+      <button id="bTop" aria-label="最初に戻る"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+      <button id="bPrev" aria-label="前の小節"><svg viewBox="0 0 24 24"><path d="M16 5v14L6 12z"/></svg></button>
+      <button id="bPlay" aria-label="再生"><svg viewBox="0 0 24 24"><path id="pico" d="M7 4v16l13-8z"/></svg></button>
+      <button id="bNext" aria-label="次の小節"><svg viewBox="0 0 24 24"><path d="M8 5v14l10-7z"/></svg></button>
+      <button id="rV" aria-label="等倍に戻す">1.00倍</button>
+    </div>
+    <div id="speed"><button id="rM" aria-label="遅くする">−</button><input id="rate" type="range" min="0.1" max="2" step="0.05" value="1" aria-label="再生の速さ"><button id="rP" aria-label="速くする">＋</button></div>
+  </footer>
+  <div id="fab"><button id="fPlay" aria-label="再生"><svg viewBox="0 0 24 24"><path id="fico" d="M7 4v16l13-8z"/></svg></button><button id="bShow">操作を出す</button></div>
+</div>
+
+<dialog id="dSeed"><div class="r"><h2 tabindex="-1">種をえらぶ</h2><button data-x>閉じる</button></div><p id="seedM" role="status"></p><div id="seedL"></div></dialog>
+<dialog id="dFl"><div class="r"><h2 id="flT" tabindex="-1"></h2><button data-x>閉じる</button></div><div id="flV"></div><p id="flM"></p></dialog>
+<dialog id="dBloom"><div id="blV"></div><h2 id="blN" tabindex="-1"></h2><p id="blS" aria-hidden="true"></p><p id="blM"></p><button id="blGo" class="pri"></button></dialog>
+<dialog id="dDone"><div class="r"><h2 tabindex="-1">図鑑コンプリート！</h2><button data-x>閉じる</button></div><div id="doneV"></div><p id="doneM"></p></dialog>
+
+<dialog id="dMenu"><div class="r"><h2 tabindex="-1">曲を追加</h2><button data-x>閉じる</button></div>
+  <p class="lab" id="impL">TAB譜の種類</p>
+  <div id="impK" class="seg four" role="group" aria-labelledby="impL"><button data-v="">おまかせ</button><button data-v="g">ギター</button><button data-v="b">ベース</button><button data-v="band">バンドスコア</button></div>
+  <p id="impT" class="note"></p>
+  <div class="big">
+    <label class="btn"><span><b>PDFのTAB譜</b><small>数字も歌詞もそのまま読み込みます</small></span><input id="fPdf" type="file" accept="application/pdf,.pdf" multiple></label>
+    <label class="btn" hidden><span><b>画像・動画のTAB譜（試作）</b><small>Claudeが読み取ります。間違いがあるので見直しが必要です</small></span><input id="fPic" type="file" accept="image/*,video/*" multiple></label>
+    <label class="btn"><span><b>動画だけで練習</b><small>譜面なしで、速さの変更とくり返しを使います</small></span><input id="fVid" type="file" accept="video/*,.mp4,.mov"></label>
+  </div>
+  <p id="impMsg" role="status"></p>
+</dialog>
+
+<dialog id="dMix"><div class="r"><h2 tabindex="-1">音量</h2><button data-x>閉じる</button></div>
+  <div id="mix"></div>
+  <div class="r"><label for="tone">ギターの音色</label><select id="tone"><option value="dist">ひずみ</option><option value="clean">クリーン</option></select></div>
+</dialog>
+
+<dialog id="dPart"><div class="r"><h2 tabindex="-1">パートを選ぶ</h2><button data-x>閉じる</button></div><div id="dpL" class="acts"></div></dialog>
+
+<dialog id="dView"><div class="r"><h2 tabindex="-1">表示</h2><button data-x>閉じる</button></div>
+  <label class="ck"><span>押さえる場所（指板）</span><input type="checkbox" id="oNeck"></label><label class="ck"><span>歌詞</span><input type="checkbox" id="oLy"></label><label class="ck"><span>場面の名前</span><input type="checkbox" id="oSecs"></label><label class="ck"><span>速さのつまみ</span><input type="checkbox" id="oSpeed"></label><label class="ck"><span>動画</span><input type="checkbox" id="oVid"></label>
+  <div class="r"><label for="oSize">譜面の大きさ</label><select id="oSize"><option value="0.8">小さい</option><option value="1">ふつう</option><option value="1.25">大きい</option><option value="1.6">とても大きい</option></select></div>
+  <button id="bBare">譜面だけにする</button>
+</dialog>
+
+<dialog id="dVoice"><div class="r"><h2 tabindex="-1">声あり・声なし</h2><button data-x>閉じる</button></div>
+  <p id="voMsg" role="status"></p>
+  <div class="acts"><button id="voMake" class="pri">声を小さくした音源を作る</button><button id="voStop" hidden>中止する</button><label class="btn" id="voKara">カラオケ版のファイルを付ける<input id="fNo" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.mp4,.mov"></label><label class="btn" id="voMed">曲の音源を付ける<input id="fMed2" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.mp4,.mov"></label><button id="voDel">声なしの音源を消す</button></div>
+</dialog>
+
+<dialog id="dMore"><div class="r"><h2 tabindex="-1">この曲</h2><button data-x>閉じる</button></div>
+  <h3>曲の情報</h3>
+  <div class="r"><label for="sTitle">曲名</label><input id="sTitle" type="text" maxlength="100"></div>
+  <div class="r"><label for="sAr">歌手名</label><input id="sAr" type="text" maxlength="60"></div>
+  <p class="lab">カテゴリ</p><div id="sCats" class="chips wrap" role="group" aria-label="カテゴリ"></div>
+  <form id="catF" class="r"><label for="catN">新しいカテゴリ</label><input id="catN" type="text" maxlength="12"><button>足す</button></form>
+  <h3>歌詞</h3>
+  <p id="lyMsg" role="status"></p>
+  <label class="btn">PDFから歌詞を付ける<input id="fLy" type="file" accept="application/pdf,.pdf"></label>
+  <h3>パート</h3>
+  <div id="paL"></div>
+  <p id="paM" class="note" role="status"></p>
+  <label class="btn">PDFからパートを足す<input id="fPart" type="file" accept="application/pdf,.pdf"></label>
+  <h3>音源</h3>
+  <div class="acts"><label class="btn">曲の音源・動画を付ける<input id="fMed" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.mp4,.mov"></label><button id="bSync">曲と譜面を合わせる</button><button id="bVo2">声あり・声なし</button><button id="bUnmed">音源を外す</button></div>
+  <p id="medMsg"></p>
+  <div class="r"><label for="sBpm">テンポ（1分間の拍の数）</label><input id="sBpm" type="number" min="30" max="300" step="0.1" inputmode="decimal"></div>
+  <div class="r"><label for="sYt">YouTubeのリンク</label><input id="sYt" type="url" placeholder="https://youtu.be/…"></div>
+  <p id="ytMsg" role="status"></p><p id="ytRow" hidden><a id="aYt" target="_blank" rel="noopener">YouTubeで開く</a></p>
+  <h3>譜面</h3>
+  <div class="acts"><button id="bUndo">直しを1つ戻す</button><button id="bReset">直しを全部取り消す</button><button id="bDel">この曲を消す</button></div>
+</dialog>
+
+<dialog id="dEdit"><div class="r"><button id="edPrev" aria-label="前の小節へ">‹ 前</button><h2 id="edT" tabindex="-1">小節を直す</h2><button id="edNext" aria-label="次の小節へ">次 ›</button></div>
+  <p class="note">数字はフレット、xはミュート、空欄は弾かない音です。いちばん下が低い音の弦です。前後の小節へ移ると、直した内容は保存されます。</p>
+  <div class="scroll"><table id="edG"></table></div>
+  <p id="edMsg" role="status"></p>
+  <div class="acts"><button id="edSave" class="pri">保存して閉じる</button><button data-x>やめる</button><button id="ed16">16分音符のマスにする</button><button id="edAuto" hidden>自動のベースに戻す</button><button id="edCopy">前の小節と同じにする</button></div>
+  <div class="acts"><button id="edBefore">この前に空の小節を足す</button><button id="edAfter">この後ろに空の小節を足す</button><button id="edDel">この小節を消す</button></div>
+</dialog>
+
+<dialog id="dAi"><div class="r"><h2 tabindex="-1">TAB譜を読み取る（試作）</h2><button id="aiX">閉じる</button></div>
+  <p class="note">Claudeが画像を見て譜面にします。読み間違いや、小節の抜けがあります。読み取ったあとで、必ず元の譜面と見比べてください。</p>
+  <div id="aiVid" hidden>
+    <canvas id="aiP"></canvas>
+    <div class="r"><label for="aiT">確かめる場面</label><input id="aiT" type="range" min="0" max="1" step="0.01" value="0.3"></div>
+    <div class="r"><label for="aiA">譜面の上の端</label><input id="aiA" type="range" min="0" max="0.9" step="0.01" value="0"></div>
+    <div class="r"><label for="aiB">譜面の下の端</label><input id="aiB" type="range" min="0.1" max="1" step="0.01" value="1"></div>
+    <button id="aiPick" class="pri">譜面の画像を集める</button>
+  </div>
+  <div id="aiG"></div>
+  <div id="aiForm">
+    <div class="r"><label for="aiName">曲名</label><input id="aiName" type="text" maxlength="100"></div>
+    <div class="r"><label for="aiBpm">テンポ（1分間の拍の数）</label><input id="aiBpm" type="number" value="120" min="30" max="300" step="0.1" inputmode="decimal"></div>
+  </div>
+  <p id="aiMsg" role="status"></p>
+  <div class="acts"><button id="aiGo" class="pri">読み取りを始める</button><button id="aiOpen" hidden>ここまでの譜面を開く</button><button id="aiStop" hidden>中止する</button></div>
+</dialog>
+<script src="songs.js"></script>
+<script src="core.js"></script>
+<script src="sound.js"></script>
+<script src="voice.js"></script>
+<script src="garden.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body></html>
