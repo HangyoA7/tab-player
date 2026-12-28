@@ -20,9 +20,11 @@
       <h1>ホーム</h1>
       <button id="qGo" class="qbtn"><svg class="i" aria-hidden="true"><use href="#i-find"/></svg>曲名や歌手名で探す</button>
       <div id="addApp" class="card" hidden>
-        <h2>iPad・iPhoneにアプリとして入れる</h2>
-        <ol><li>このページをSafariで開く（LINEなどの中で開いたときは、メニューから「Safariで開く」を選ぶ）</li><li>共有ボタン（四角から上に矢印が出た印）を押す</li><li>「ホーム画面に追加」を選び、「追加」を押す</li></ol>
-        <p class="note">曲を入れる前に追加してください。Safariとホーム画面のアプリは、データが別々に保存されます。</p>
+        <h2>この端末にアプリとして入れる</h2>
+        <button id="addGo" class="wide" hidden>アプリとして入れる</button>
+        <ol id="addAn" hidden><li>このページをChromeで開く</li><li>右上の「︙」を押す</li><li>「ホーム画面に追加」か「アプリをインストール」を選ぶ</li></ol>
+        <ol id="addIos"><li>このページをSafariで開く（LINEなどの中で開いたときは、メニューから「Safariで開く」を選ぶ）</li><li>共有ボタン（四角から上に矢印が出た印）を押す</li><li>「ホーム画面に追加」を選び、「追加」を押す</li></ol>
+        <p class="note">曲を入れる前に追加してください。iPhoneとiPadでは、Safariとホーム画面のアプリのデータが別々に保存されます。</p>
         <button id="addX">閉じる</button>
       </div>
       <div id="hero"></div>
@@ -96,7 +98,7 @@
         <button id="bTest">音が出るか試す</button><p id="helpMsg" role="status"></p>
       </div>
       <div class="card" id="tryCard" hidden><h2>庭のお試し（確認用）</h2><p class="note">花の育ち方や咲く演出を、すぐに確かめられます。本物の水と図鑑の記録は変わりません。</p><button id="bTry">お試しを始める</button></div>
-      <div class="card"><h2>アプリの更新</h2><p>今の版：2026.12.28-1135</p><button id="updCk">新しい版があるか確かめる</button><p id="updMsg" role="status"></p><p class="note">更新しても、曲と花の記録は消えません。</p></div>
+      <div class="card"><h2>アプリの更新</h2><p>今の版：2026.12.28-1139</p><button id="updCk">新しい版があるか確かめる</button><p id="updMsg" role="status"></p><p class="note">更新しても、曲と花の記録は消えません。</p></div>
       <div class="card"><h2>控えと記録</h2>
         <p class="note">データはこの端末の中だけにあります。控えのファイルを保存しておくと、消えたときに戻せて、別の端末にも移せます（譜面と花の記録。付けた音源は入りません）。</p>
         <div class="acts"><button id="bBack">全部の譜面をファイルに保存</button><label class="btn">保存したファイルを読み込む<input id="fBack" type="file" accept="application/json,.json"></label><button id="bLogF">動作の記録をファイルに保存</button><button id="bLog">動作の記録をコピー</button></div>

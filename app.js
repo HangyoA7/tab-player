@@ -1033,7 +1033,10 @@ const tryDraw = () => { const v = Garden.look(gar), r = trial.rare, L = Garden.B
   if (!await Promise.race([l, wait(3000)])) { log('端末の保存場所の返事が遅い'); l.then(() => { log('端末の保存場所につながった'); const id = S.last ? S.last.id : S.song; if (songs[id] && (!song || !songs[song.id] || song.id === id)) refresh(song.id); }); }
   S.hist = S.hist.slice(0, 12); theme(); viewUi(); rateUi(); toolUi(); setUi(); go('home', 'home'); openSong(S.song, S.last && S.last.id === S.song ? S.last : null);
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), inApp = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
-  $('addApp').hidden = !ios || inApp || !!S.addX; $('addX').onclick = () => { S.addX = 1; saveS(); $('addApp').hidden = true; };
+  const an = /Android/.test(navigator.userAgent); $('addApp').hidden = !(ios || an) || inApp || !!S.addX; $('addIos').hidden = an; $('addAn').hidden = !an;
+  let ask = null; window.addEventListener('beforeinstallprompt', e => { if (!an) return; e.preventDefault(); ask = e; $('addGo').hidden = false; $('addAn').hidden = true; }); window.addEventListener('appinstalled', () => { $('addApp').hidden = true; });
+  $('addGo').onclick = async () => { if (!ask) return; const e = ask; ask = null; $('addGo').hidden = true; $('addAn').hidden = false; e.prompt(); try { await e.userChoice; } catch {} };
+  $('addX').onclick = () => { S.addX = 1; saveS(); $('addApp').hidden = true; };
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   // 更新：新しい版が裏で全部そろってから知らせる。押すまでは今の版のまま動く
   if ('serviceWorker' in navigator) {
